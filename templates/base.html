@@ -36,7 +36,7 @@
             <h2 class="font-bold text-2xl">Dashboard</h2>
 
             <!-- display items -->
-            <table class="w-full">
+            <table class="w-full text-left">
                 <thead>
                     <tr>
                         <th>Date</th>
@@ -47,14 +47,19 @@
                 <tbody>
                     {% for val in rows %}
                         <tr>
-                            <td>{{% val.date %}}</td>
-                            <td>{{% val.category %}}</td>
-                            <td>{{% val.value %}}</td>
+                            <td>{{ val.date }}</td>
+                            <td>{{ val.category }}</td>
+                            <td>{{ val.value }}</td>
                         <tr>
                     {% endfor %}
                 </tbody>
             </table>
-        <main>
+        </main>
+        
+        <div class="p-5 bg-white rounded-md shadow-md sm:col-span-2">
+            <h3 class="font-bold text-lg">Category Overview</h3>
+
+        </div>
     </div>
     
 </body>

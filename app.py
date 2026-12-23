@@ -1,5 +1,8 @@
 from flask import Flask, render_template, url_for, request, redirect
 import sqlite3 as sq
+import base64
+import io
+import matplotlib.pyplot as plt
 
 app = Flask(__name__)
 
@@ -11,7 +14,6 @@ def home():
         
         cursor.execute("SELECT * FROM expense")
         rows = cursor.fetchall()
-        
         
     return render_template("base.html", rows=rows)
 
@@ -25,11 +27,14 @@ def addData():
             cursor = conn.cursor()
             
             cursor.execute("""
-                INSERT INTO expense (category, value) VALUES (?, ?, date('now'))
+                INSERT INTO expense (date, category, value) VALUES (date('now'), ?, ?)
             """, (category, value))
     
     return redirect(url_for("home"))
         
 
+# retrive ategories from db and add them to a pie chart displayed on the DOM
+
+
 if __name__ == "__main__":
-    app.run()
+    app.run(debug=True)
