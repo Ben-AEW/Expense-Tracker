@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Document</title>
+</head>
+<body class="bg-amber-50">
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 p-6">
+        <header class="flex items-center justify-between bg-white p-5 rounded-md shadow-md sm:col-span-2">
+            <h1 class="font-bold text-3xl">Expense Tracker</h1>
+        </header>
+        <form action="{{ url_for('addData') }}" method="POST" class="p-5 rounded-md shadow-md bg-white">
+            <h3 class="font-bold text-lg">New Item</h3>
+            <div class="my-5">
+                <div class="flex items-center gap-10 [&>label]:w-[7ch]">
+                    <label for="category" class="font-bold text-blue-600">Category</label>
+                    <select name="category" id="category" class="border w-44">
+                        <option value="bills">Bills</option>
+                        <option value="groceries">Groceries</option>
+                        <option value="lesiure">Lesire</option>
+                        <option value="utilities">Utilities</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-10 [&>label]:w-[7ch]">
+                    <label for="value" class="font-bold text-blue-600">Value</label>
+                    <input type="number" name="value" class="border w-44">
+                </div>
+            </div>
+
+            <input type="submit" class="bg-blue-600 text-white font-bold px-5 py-2 rounded-md transition-all hover:bg-blue-500 cursor-pointer">
+        </form>
+        <main class="p-5 rounded-md shadow-md bg-white">
+            <h2 class="font-bold text-2xl">Dashboard</h2>
+
+            <!-- display items -->
+            <table class="w-full">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for val in rows %}
+                        <tr>
+                            <td>{{% val.date %}}</td>
+                            <td>{{% val.category %}}</td>
+                            <td>{{% val.value %}}</td>
+                        <tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        <main>
+    </div>
+    
+</body>
+</html>
